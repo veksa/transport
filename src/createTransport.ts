@@ -39,7 +39,8 @@ export const createTransport: ICreateTransport = <Type extends string, Message e
     positionalIsError?: (message: Message) => boolean,
 ): ITransport<Type, Message, Message, Message> => {
     const params: ITransportParams<Type, Message> = typeof typeOrParams === 'object'
-        ? {requestTimeout: defaultRequestTimeout, ...typeOrParams}
+        // An explicit `requestTimeout: undefined` (a wrapper passing its own optional option on) keeps the default.
+        ? {...typeOrParams, requestTimeout: typeOrParams.requestTimeout ?? defaultRequestTimeout}
         : {
             type: typeOrParams,
             adapter: positionalAdapter!,

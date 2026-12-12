@@ -54,6 +54,19 @@ describe('request timeout', () => {
         expect(pending.has('r-1')).toBe(false);
     });
 
+    it('keeps the default timeout when requestTimeout is passed on as undefined', async () => {
+        const {adapter} = createAdapter();
+        const transport = createTransport({type: 'server', adapter, logger, requestTimeout: undefined});
+
+        const response = transport.api.send(request);
+        const settled = jest.fn();
+        response.catch(settled);
+
+        jest.advanceTimersByTime(defaultRequestTimeout);
+
+        await expect(response).rejects.toMatchObject({errorCode: TransportErrorCode.RequestTimeout});
+    });
+
     it('resolves a reply that comes in time', async () => {
         const {adapter, data$} = createAdapter();
         const transport = createTransport({type: 'server', adapter, logger});
