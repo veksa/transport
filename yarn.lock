@@ -1941,10 +1941,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@veksa/logger@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@veksa/logger@npm:1.1.0"
-  checksum: 10/6dad879ceee5cd72c44798c4e9504022905f9d077b1b937c1ae11faf01701ce2ae4fa34a49b17b9f3636cd358b72634702d243cba43410ab232141d22cbf541e
+"@veksa/logger@npm:^1.2.2":
+  version: 1.2.2
+  resolution: "@veksa/logger@npm:1.2.2"
+  checksum: 10/e04cb0f989b411c7b0641017c97017bb1d592446d41eca270b2fc5185d06e343a5ea6299715d44f0272c637fa5f14dfbee87059d3a2cd86cc45ccc967581ae41
   languageName: node
   linkType: hard
 
@@ -1996,7 +1996,7 @@ __metadata:
   dependencies:
     "@types/jest": "npm:^30.0.0"
     "@types/node": "npm:^26.6.11"
-    "@veksa/logger": "npm:^1.1.0"
+    "@veksa/logger": "npm:^1.2.2"
     jest: "npm:^30.5.2"
     jest-environment-jsdom: "npm:^30.5.2"
     rimraf: "npm:^6.1.4"
